@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.notNullValue;
 import com.sivalabs.bookstore.orders.AbstractIT;
 import com.sivalabs.bookstore.orders.testdata.TestDataFactory;
 import io.restassured.http.ContentType;
+import java.math.BigDecimal;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,8 @@ class OrderControllerTest extends AbstractIT {
     class CreateOrderTests {
         @Test
         void shouldCreateOrderSuccessfully() {
+            mockGetProductByCode("P100", "Product 1", new BigDecimal("25.50"));
+
             var payload = """
                     {
                         "customer": {
@@ -34,7 +37,7 @@ class OrderControllerTest extends AbstractIT {
                         "items": [
                             {
                                 "code": "P100",
-                                "name": "product 1",
+                                "name": "Product 1",
                                 "price": 25.50,
                                 "quantity": 1
                             }
