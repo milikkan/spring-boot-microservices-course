@@ -1,10 +1,14 @@
 package com.sivalabs.bookstore.orders.web.controller;
 
+import com.sivalabs.bookstore.orders.domain.OrderNotFoundException;
 import com.sivalabs.bookstore.orders.domain.OrderService;
 import com.sivalabs.bookstore.orders.domain.SecurityService;
 import com.sivalabs.bookstore.orders.domain.models.CreateOrderRequest;
 import com.sivalabs.bookstore.orders.domain.models.CreateOrderResponse;
+import com.sivalabs.bookstore.orders.domain.models.OrderDTO;
+import com.sivalabs.bookstore.orders.domain.models.OrderSummary;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -30,5 +34,21 @@ class OrderController {
         String userName = securityService.getLoginUserName();
         log.info("Creating order for user: {}", userName);
         return orderService.createOrder(userName, request);
+    }
+
+    @GetMapping
+    List<OrderSummary> getOrders() {
+        String userName = securityService.getLoginUserName();
+        log.info("Fetching orders for user: {}", userName);
+        return orderService.findOrders(userName);
+    }
+
+    @GetMapping("/{orderNumber}")
+    OrderDTO getOrder(@PathVariable String orderNumber) {
+        log.info("Fetching order by id: {}", orderNumber);
+        String userName = securityService.getLoginUserName();
+        return orderService
+                .findUserOrder(userName, orderNumber)
+                .orElseThrow(() -> OrderNotFoundException.forOrderNumber(orderNumber));
     }
 }

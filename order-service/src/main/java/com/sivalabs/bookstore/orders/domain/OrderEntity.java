@@ -9,7 +9,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "orders")
-class OrderEntity {
+public class OrderEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "order_id_generator")
