@@ -32,8 +32,8 @@
         <springdoc-openapi.version>3.2.0</springdoc-openapi.version>
         <rest-assured.version>6.3.0</rest-assured.version>
         <instancio.version>6.2.2</instancio.version>
-        <spotless.version>3.10.4</spotless.version>
         <resilience4j-spring-boot4.version>2.4.0</resilience4j-spring-boot4.version>
+        <spotless.version>3.10.4</spotless.version>
         <spotless-palantir-java-format.version>2.96.0</spotless-palantir-java-format.version>
         <dockerImageName>milikkan/bookstore-${project.artifactId}</dockerImageName>
     </properties>
